@@ -5,3 +5,6 @@ header{position:relative;padding-top:max(18px,env(safe-area-inset-top));padding-
 
 /* V1.2 — menus familiaux */
 .meal{margin:0;gap:4px}.meal span{min-width:15px}.meal input{min-height:34px;padding:5px 6px;font-size:.94rem}.day{padding:7px 8px;margin:4px 0}.calendar{align-self:center}.meal input::placeholder{color:#788579}nav button svg{display:block}
+
+/* V1.3 — affichage local et déconnexion */
+.menu-options input[type=checkbox]{width:22px;height:22px;accent-color:#254B3D;margin:0 6px 0 0}.menu-options hr{border:0;border-top:1px solid #E6EBDD;margin:12px 0}.logout{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:10px;right:max(12px,calc((100% - 720px)/2));top:max(6px,env(safe-area-inset-top));color:#F8F6F0}.logout svg{display:block}header small{display:block;padding-right:48px}.meal-fields:has(.meal:only-child){align-self:center}

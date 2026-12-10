@@ -1,4 +1,4 @@
-const CACHE='cuisine-v1.4.1', CDN='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./style.css?v=1.4.1','./app.js?v=1.4.1','./config.js','./manifest.json','./icons/192.png','./icons/512.png',CDN])).then(()=>self.skipWaiting())));
+const CACHE='cuisine-v2.0', CDN='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./style.css?v=2.0','./app.js?v=2.0','./config.js','./manifest.json','./icons/192.png','./icons/512.png',CDN])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('cuisine-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;let u=new URL(e.request.url);if(u.origin!==self.location.origin&&u.href!==CDN)return;e.respondWith(fetch(e.request).catch(async()=>await caches.match(e.request)|| (e.request.mode==='navigate'?await caches.match('./index.html'):Response.error())))});
